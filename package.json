@@ -1,0 +1,124 @@
+{
+  "name": "unpoly-intellisense",
+  "displayName": "Unpoly IntelliSense",
+  "description": "Completion, hover documentation and diagnostics for Unpoly.js up-* attributes in HTML and server-side templates like ERB, FreeMarker, Blade, Django/Jinja, Twig, Liquid and Handlebars.",
+  "version": "0.1.0",
+  "publisher": "ulisses",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "keywords": [
+    "unpoly",
+    "up-attributes",
+    "html",
+    "erb",
+    "freemarker",
+    "ftl",
+    "blade",
+    "laravel",
+    "django",
+    "jinja",
+    "twig",
+    "liquid",
+    "handlebars"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Unpoly IntelliSense",
+      "properties": {
+        "unpoly.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable completion, hover documentation and diagnostics for Unpoly attributes."
+        },
+        "unpoly.files.include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Additional glob patterns for files that should be treated as templates (e.g. `**/*.tpl`). Built-in extensions and language IDs are always supported."
+        },
+        "unpoly.files.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/vendor/**",
+            "**/.git/**"
+          ],
+          "description": "Glob patterns for files that should not be analyzed."
+        },
+        "unpoly.completion.snippets": {
+          "type": "boolean",
+          "default": true,
+          "description": "Insert a quoted value placeholder (e.g. up-target=\"\") when accepting an attribute that takes a value."
+        },
+        "unpoly.completion.selectorSymbols": {
+          "type": "boolean",
+          "default": true,
+          "description": "Suggest IDs and classes from the current document inside selector attributes like up-target."
+        },
+        "unpoly.diagnostics.unknownDirectives": {
+          "type": "string",
+          "enum": [
+            "off",
+            "information",
+            "warning",
+            "error"
+          ],
+          "default": "warning",
+          "description": "Severity for unknown up-* attributes written in an HTML start tag."
+        },
+        "unpoly.diagnostics.deprecated": {
+          "type": "string",
+          "enum": [
+            "off",
+            "information",
+            "warning",
+            "error"
+          ],
+          "default": "warning",
+          "description": "Severity for deprecated Unpoly attributes such as up-modal or up-close."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "vscode-test",
+    "catalog:update": "node scripts/generate-catalog.mjs",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "minimatch": "^10.0.1",
+    "vscode-html-languageservice": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "1.85.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="26" fill="#0f172a"/>
+  <rect x="16" y="16" width="96" height="96" rx="20" fill="#1e293b"/>
+  <text x="54" y="83" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="54" font-weight="700" text-anchor="middle" fill="#f8fafc">up</text>
+  <rect x="80" y="68" width="27" height="7" rx="3.5" fill="#38bdf8"/>
+</svg>

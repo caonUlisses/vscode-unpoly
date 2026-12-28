@@ -1,0 +1,1490 @@
+{
+  "unpolyVersion": "3.15.0",
+  "source": "https://unpoly.com",
+  "directives": {
+    "up-abort": {
+      "name": "up-abort",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-abort",
+      "summary": "Whether to abort existing requests before rendering.",
+      "description": "Whether to abort existing requests before rendering.",
+      "flag": false,
+      "defaultValue": "target"
+    },
+    "up-abortable": {
+      "name": "up-abortable",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-abortable",
+      "summary": "Whether this request may be aborted by other requests targeting the same fragments or layer. See aborting requests for details.",
+      "description": "Whether this request may be aborted by other requests targeting the same fragments or layer. See aborting requests for details.",
+      "flag": false,
+      "defaultValue": "true"
+    },
+    "up-accept": {
+      "name": "up-accept",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-accept",
+      "summary": "Accepts the current layer when this element is clicked or submitted.",
+      "description": "Accepts the current layer when this element is clicked or submitted.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<button up-accept>Close overlay</button>"
+    },
+    "up-accept-event": {
+      "name": "up-accept-event",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-accept-event",
+      "summary": "An event type that will cause this overlay to automatically be accepted when a matching event occurs within the overlay. The acceptance value is the event object that caused the overlay to close. You can listen to multiple event types by separating types with a space or comma. See Closing when an event is emitted.",
+      "description": "An event type that will cause this overlay to automatically be accepted when a matching event occurs within the overlay. The acceptance value is the event object that caused the overlay to close. You can listen to multiple event types by separating types with a space or comma. See Closing when an event is emitted.",
+      "flag": false
+    },
+    "up-accept-fragment": {
+      "name": "up-accept-fragment",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-accept-fragment",
+      "summary": "A CSS selector that will cause this overlay to automatically be accepted when a matching element is observed within the overlay. The acceptance value is the matching fragment's data object. If the fragment has no data, the value is an empty object. See Closing when a fragment is detected.",
+      "description": "A CSS selector that will cause this overlay to automatically be accepted when a matching element is observed within the overlay. The acceptance value is the matching fragment's data object. If the fragment has no data, the value is an empty object. See Closing when a fragment is detected.",
+      "flag": false
+    },
+    "up-accept-location": {
+      "name": "up-accept-location",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-accept-location",
+      "summary": "One or more space-separated URL patterns that will cause this overlay to automatically be accepted when the overlay reaches a matching location. The acceptance value is an object of named segments matches captured by the URL pattern. It also contains the matched URL as a location key.",
+      "description": "One or more space-separated URL patterns that will cause this overlay to automatically be accepted when the overlay reaches a matching location. The acceptance value is an object of named segments matches captured by the URL pattern. It also contains the matched URL as a location key. See Closing when a location is reached.",
+      "flag": false
+    },
+    "up-alias": {
+      "name": "up-alias",
+      "namespace": "up.status",
+      "url": "https://unpoly.com/api/up-alias",
+      "summary": "Links within navigational containers may use the [up-alias] attribute to define alternative URLs for which they should also be highlighted as .up-current.",
+      "description": "Links within navigational containers may use the [up-alias] attribute to define alternative URLs for which they should also be highlighted as .up-current.",
+      "flag": false
+    },
+    "up-align": {
+      "name": "up-align",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-align",
+      "summary": "For popups, the alignment of the popup within its { position }. See popup position.",
+      "description": "For popups, the alignment of the popup within its { position }. See popup position.",
+      "flag": false
+    },
+    "up-anchored": {
+      "name": "up-anchored",
+      "namespace": "up.viewport",
+      "url": "https://unpoly.com/api/up-anchored-right",
+      "summary": "Marks this element as being anchored to the right edge of the screen, like a fixed navigation bar.",
+      "description": "Marks this element as being anchored to the right edge of the screen, like a fixed navigation bar. Since overlays hide the document scroll bar, elements anchored to the right appear to jump when an overlay opens or closes. Applying this attribute to anchored elements will make Unpoly aware of the issue and adjust the right property accordingly. You may customize this behavior by styling the .up-scrollbar-away class. Instead of applying this attribute to each affected element, you can also configure a selector in up.viewport.config.anchoredRightSelectors. Note Elements with [up-fixed=top] or [up-fixed=bottom] are also considered to be right-anchored.",
+      "flag": false,
+      "exampleLanguage": "html",
+      "example": "<div class=\"top-nav\" up-anchored=\"right\">...</div>",
+      "valueVariants": [
+        "right"
+      ]
+    },
+    "up-animation": {
+      "name": "up-animation",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-animation",
+      "summary": "The name of an animation to play on the new content when prepending or appending content. If you are replacing content (the default), use the [up-transition] attribute instead.",
+      "description": "The name of an animation to play on the new content when prepending or appending content. If you are replacing content (the default), use the [up-transition] attribute instead.",
+      "flag": false
+    },
+    "up-asset": {
+      "name": "up-asset",
+      "namespace": "up.script",
+      "url": "https://unpoly.com/api/up-asset",
+      "summary": "Tracks an element as a frontend asset, usually JavaScript and stylesheets.",
+      "description": "Tracks an element as a frontend asset, usually JavaScript and stylesheets. When rendering, Unpoly compares the assets on the current page with the new assets from the server response. If the assets don't match, an up:assets:changed event is emitted.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<html>\n  <head>\n    <link rel=\"stylesheet\" href=\"/assets/frontend-5f3aa101.css\">\n    <script src=\"/assets/frontend-81ba23a9.js\"></script>\n  </head>\n  <body>\n    ...\n  </body>\n</html>"
+    },
+    "up-autosubmit": {
+      "name": "up-autosubmit",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-autosubmit",
+      "summary": "Automatically submits a form when a field changes.",
+      "description": "Automatically submits a form when a field changes.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<form method=\"GET\" action=\"/search\">\n  <input type=\"search\" name=\"query\" up-autosubmit>\n  <input type=\"checkbox\" name=\"archive\"> Include archived\n</form>"
+    },
+    "up-back": {
+      "name": "up-back",
+      "namespace": "up.history",
+      "url": "https://unpoly.com/api/up-back",
+      "summary": "Changes the link's destination so it points to the previous URL.",
+      "description": "Changes the link's destination so it points to the previous URL. If no previous URL is known, the link will not be changed. Note Clicking an [up-back] link will not call history.back(). Instead, the link will navigate to the previous URL.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<a href=\"/default\" up-back>\n  Go back\n</a>"
+    },
+    "up-background": {
+      "name": "up-background",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-background",
+      "summary": "Whether this request will load in the background. Background requests are deprioritized and won't show the progress bar. See Background requests.",
+      "description": "Whether this request will load in the background. Background requests are deprioritized and won't show the progress bar. See Background requests.",
+      "flag": false,
+      "defaultValue": "false"
+    },
+    "up-boot": {
+      "name": "up-boot",
+      "namespace": "up.framework",
+      "url": "https://unpoly.com/api/up-boot-manual",
+      "summary": "Prevent Unpoly from booting automatically.",
+      "description": "Prevent Unpoly from booting automatically. By default Unpoly automatically boots on DOMContentLoaded. To prevent this, add an [up-boot=\"manual\"] attribute to the element: You may then call up.boot() to manually boot Unpoly at a later time.",
+      "flag": false,
+      "exampleLanguage": "html",
+      "example": "<html up-boot=\"manual\">\n  ...\n</html>",
+      "valueVariants": [
+        "manual"
+      ],
+      "experimental": true
+    },
+    "up-cache": {
+      "name": "up-cache",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-cache",
+      "summary": "Whether to read from and write to the cache. With [up-cache=true] Unpoly will try to re-use a cached response before connecting to the network. To prevent display of stale content, cached responses are reloaded once rendered. If no cached response exists, Unpoly will make a request and cache the server response.",
+      "description": "Whether to read from and write to the cache. With [up-cache=true] Unpoly will try to re-use a cached response before connecting to the network. To prevent display of stale content, cached responses are reloaded once rendered. If no cached response exists, Unpoly will make a request and cache the server response. With [up-cache=auto] Unpoly will use the cache only if up.network.config.autoCache returns true for the request. By default this only caches GET requests. With [up-cache=false] Unpoly will always make a network request.",
+      "flag": false,
+      "defaultValue": "auto"
+    },
+    "up-class": {
+      "name": "up-class",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-class",
+      "summary": "An optional HTML class for the overlay's container element. See overlay classes.",
+      "description": "An optional HTML class for the overlay's container element. See overlay classes.",
+      "flag": false
+    },
+    "up-clickable": {
+      "name": "up-clickable",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-clickable",
+      "summary": "Enables keyboard interaction and other accessibility behaviors for non-interactive elements that represent clickable buttons.",
+      "description": "Enables keyboard interaction and other accessibility behaviors for non-interactive elements that represent clickable buttons. It's up to you to make the element appear interactive visually, e.g., by assigning a .button class from your design system.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<span id=\"faux-button\" up-clickable>Click me</span>",
+      "experimental": true
+    },
+    "up-close": {
+      "name": "up-close",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-close",
+      "summary": "When this element is clicked, closes a currently open overlay.",
+      "description": "When this element is clicked, closes a currently open overlay. Does nothing if no overlay is currently open. To make a link that closes the current overlay, but follows to a fallback destination on the root layer:",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<a href=\"/fallback\" up-close>Okay</a>",
+      "deprecated": {
+        "message": "Use [up-dismiss] instead.",
+        "replacement": "up-dismiss"
+      }
+    },
+    "up-close-animation": {
+      "name": "up-close-animation",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-close-animation",
+      "summary": "The name of the closing animation.",
+      "description": "The name of the closing animation.",
+      "flag": false,
+      "defaultValue": "fade-out"
+    },
+    "up-close-duration": {
+      "name": "up-close-duration",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-close-duration",
+      "summary": "The duration of the closing animation in milliseconds.",
+      "description": "The duration of the closing animation in milliseconds.",
+      "flag": false,
+      "defaultValue": "175"
+    },
+    "up-close-easing": {
+      "name": "up-close-easing",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-close-easing",
+      "summary": "The timing function that controls the closing animation's acceleration.",
+      "description": "The timing function that controls the closing animation's acceleration.",
+      "flag": false,
+      "defaultValue": "ease"
+    },
+    "up-confirm": {
+      "name": "up-confirm",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-confirm",
+      "summary": "A message the user needs to confirm before any request or changes are made. The message will be shown as a native confirmation dialog. If the user does not confirm, no request is sent and no fragments are updated.",
+      "description": "A message the user needs to confirm before any request or changes are made. The message will be shown as a native confirmation dialog. If the user does not confirm, no request is sent and no fragments are updated. The message may also be passed as a [data-confirm] attribute, as rendered by Rails helpers like link_to or button_to. See Confirmation dialogs, also for showing a styled dialog instead of the browser's.",
+      "flag": false
+    },
+    "up-content": {
+      "name": "up-content",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-content",
+      "summary": "The new inner HTML for the targeted fragment. See Updating an element's inner HTML from a string. Instead of passing an HTML string you can also pass a template selector, optionally with variables.",
+      "description": "The new inner HTML for the targeted fragment. See Updating an element's inner HTML from a string. Instead of passing an HTML string you can also pass a template selector, optionally with variables.",
+      "flag": false
+    },
+    "up-context": {
+      "name": "up-context",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-context",
+      "summary": "A relaxed JSON object that will be merged into the context of the current layer once the fragment is rendered.",
+      "description": "A relaxed JSON object that will be merged into the context of the current layer once the fragment is rendered.",
+      "flag": false,
+      "experimental": true
+    },
+    "up-dash": {
+      "name": "up-dash",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-dash",
+      "summary": "Follows this link as fast as possible.",
+      "description": "Follows this link as fast as possible. This is done by: - Following the link without a full page load - Preloading the link's destination URL - Triggering the link on mousedown instead of on click",
+      "flag": true,
+      "defaultValue": "body",
+      "exampleLanguage": "html",
+      "example": "<a href=\"/users\" up-dash=\".main\">User list</a>",
+      "deprecated": {
+        "message": "To accelerate all links use up.link.config.instantSelectors and up.link.config.preloadSelectors."
+      }
+    },
+    "up-data": {
+      "name": "up-data",
+      "namespace": "up.script",
+      "url": "https://unpoly.com/api/up-data",
+      "summary": "Attaches structured data to an element to be consumed by a compiler or event handler.",
+      "description": "Attaches structured data to an element to be consumed by a compiler or event handler. If an element with an [up-data] attribute enters the DOM, Unpoly will parse the JSON and pass the resulting object to any matching up.compiler() functions and up.on() callbacks. To programmatically parse an [up-data] attribute into an object, use up.data(element).",
+      "flag": false,
+      "exampleLanguage": "html",
+      "example": "<div class=\"google-map\" up-data=\"{ pins: [\n  { lat: 48.36, lng: 10.99, title: 'Friedberg' },\n  { lat: 48.75, lng: 11.45, title: 'Ingolstadt' }\n] }\"></div>"
+    },
+    "up-defer": {
+      "name": "up-defer",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-defer",
+      "summary": "A placeholder for content to be loaded later from another URL.",
+      "description": "A placeholder for content to be loaded later from another URL. By moving expensive but non-critical fragments into partials, you can paint critical content earlier.",
+      "flag": true,
+      "defaultValue": "insert",
+      "exampleLanguage": "html",
+      "example": "<div id=\"menu\">\n  Hundreds of links here\n</div>"
+    },
+    "up-disable": {
+      "name": "up-disable",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-disable",
+      "summary": "Disables form controls while the link is loading.",
+      "description": "Disables form controls while the link is loading.",
+      "flag": false
+    },
+    "up-disable-for": {
+      "name": "up-disable-for",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-disable-for",
+      "summary": "Disables this element while an input field with [up-switch] has one of the given values.",
+      "description": "Disables this element while an input field with [up-switch] has one of the given values. The element will be enabled for all other values.",
+      "flag": false
+    },
+    "up-dismiss": {
+      "name": "up-dismiss",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-dismiss",
+      "summary": "Dismisses the current layer when this element is clicked or submitted.",
+      "description": "Dismisses the current layer when this element is clicked or submitted. The relaxed JSON value of the [up-dismiss] attribute becomes the overlay's dismissal value.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<button up-dismiss>Close overlay</button>"
+    },
+    "up-dismiss-event": {
+      "name": "up-dismiss-event",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-dismiss-event",
+      "summary": "An event type that will cause this overlay to automatically be dismissed when a matching event occurs within the overlay. The dismissal value is the event object that caused the overlay to close. You can listen to multiple event types by separating types with a space or comma. See Closing when an event is emitted.",
+      "description": "An event type that will cause this overlay to automatically be dismissed when a matching event occurs within the overlay. The dismissal value is the event object that caused the overlay to close. You can listen to multiple event types by separating types with a space or comma. See Closing when an event is emitted.",
+      "flag": false
+    },
+    "up-dismiss-fragment": {
+      "name": "up-dismiss-fragment",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-dismiss-fragment",
+      "summary": "A CSS selector that will cause this overlay to automatically be dismissed when a matching element is observed within the overlay. The dismissal value is the matching fragment's data object. If the fragment has no data, the value is an empty object. See Closing when a fragment is detected.",
+      "description": "A CSS selector that will cause this overlay to automatically be dismissed when a matching element is observed within the overlay. The dismissal value is the matching fragment's data object. If the fragment has no data, the value is an empty object. See Closing when a fragment is detected.",
+      "flag": false
+    },
+    "up-dismiss-location": {
+      "name": "up-dismiss-location",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-dismiss-location",
+      "summary": "One or more space-separated URL patterns that will cause this overlay to automatically be dismissed when the overlay reaches a matching location. The dismissal value is an object of named segments matches captured by the URL pattern. It also contains the matched URL as a location key.",
+      "description": "One or more space-separated URL patterns that will cause this overlay to automatically be dismissed when the overlay reaches a matching location. The dismissal value is an object of named segments matches captured by the URL pattern. It also contains the matched URL as a location key. See Closing when a location is reached.",
+      "flag": false
+    },
+    "up-dismissible": {
+      "name": "up-dismissible",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-dismissible",
+      "summary": "How the overlay can be dismissed by the user. See customizing dismiss controls for details. You can enable multiple dismiss controls by separating values with a space or comma character. Passing true or false will enable or disable all dismiss controls.",
+      "description": "How the overlay can be dismissed by the user. See customizing dismiss controls for details. You can enable multiple dismiss controls by separating values with a space or comma character. Passing true or false will enable or disable all dismiss controls.",
+      "flag": false
+    },
+    "up-document": {
+      "name": "up-document",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-document",
+      "summary": "A string of HTML containing the targeted fragment. See Extracting an element's outer HTML from a larger HTML string. Instead of passing an HTML string you can also pass a template selector, optionally with variables.",
+      "description": "A string of HTML containing the targeted fragment. See Extracting an element's outer HTML from a larger HTML string. Instead of passing an HTML string you can also pass a template selector, optionally with variables.",
+      "flag": false
+    },
+    "up-drawer": {
+      "name": "up-drawer",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-drawer",
+      "summary": "Clicking this link will load the destination and open the given selector in a drawer overlay that slides in from the edge of the screen.",
+      "description": "Clicking this link will load the destination and open the given selector in a drawer overlay that slides in from the edge of the screen.",
+      "flag": true,
+      "deprecated": {
+        "message": "Use [up-layer=\"new drawer\"] instead.",
+        "replacement": "up-layer=\"new drawer\""
+      }
+    },
+    "up-duration": {
+      "name": "up-duration",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-duration",
+      "summary": "The duration of the transition or animation (in milliseconds).",
+      "description": "The duration of the transition or animation (in milliseconds).",
+      "flag": false
+    },
+    "up-easing": {
+      "name": "up-easing",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-easing",
+      "summary": "The timing function that accelerates the transition or animation. See MDN documentation for a list of available timing functions.",
+      "description": "The timing function that accelerates the transition or animation. See MDN documentation for a list of available timing functions.",
+      "flag": false
+    },
+    "up-emit": {
+      "name": "up-emit",
+      "namespace": "up.event",
+      "url": "https://unpoly.com/api/up-emit",
+      "summary": "Emits a custom event when this element is clicked.",
+      "description": "Emits a custom event when this element is clicked. The event is emitted on this element and bubbles up to the document. To listen to the event, use addEventListener() or up.on() on the element, or on its ancestors. While the [up-emit] attribute is often used with an or element, you can also apply it to non-interactive elements, like a .",
+      "flag": false,
+      "exampleLanguage": "html",
+      "example": "<button type=\"button\" up-emit='user:select'>Alice</button>"
+    },
+    "up-emit-props": {
+      "name": "up-emit-props",
+      "namespace": "up.event",
+      "url": "https://unpoly.com/api/up-emit#up-emit-props",
+      "summary": "The event properties, serialized as relaxed JSON.",
+      "description": "The event properties, serialized as relaxed JSON.",
+      "flag": false,
+      "defaultValue": "{}"
+    },
+    "up-enable-for": {
+      "name": "up-enable-for",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-enable-for",
+      "summary": "Enables this element while an input field with [up-switch] has one of the given values.",
+      "description": "Enables this element while an input field with [up-switch] has one of the given values. The element will be disabled for all other values.",
+      "flag": false
+    },
+    "up-etag": {
+      "name": "up-etag",
+      "namespace": "up.fragment",
+      "url": "https://unpoly.com/api/up-etag",
+      "summary": "Sets an ETag for the fragment's underlying data.",
+      "description": "Sets an ETag for the fragment's underlying data. ETags can be used to skip unnecessary rendering of unchanged content. This is useful for reloading, cache revalidation and polling.",
+      "flag": false
+    },
+    "up-evict-cache": {
+      "name": "up-evict-cache",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-evict-cache",
+      "summary": "Whether existing cache entries will be evicted when this request is sent. By default no cache entries are evicted. You may also pass a URL pattern to only evict matching requests. Also see up.request({ evictCache }) and up.network.config.evictCache.",
+      "description": "Whether existing cache entries will be evicted when this request is sent. By default no cache entries are evicted. You may also pass a URL pattern to only evict matching requests. Also see up.request({ evictCache }) and up.network.config.evictCache.",
+      "flag": false
+    },
+    "up-expand": {
+      "name": "up-expand",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-expand",
+      "summary": "Enlarges the click area of a descendant link. A click anywhere in the area does what a click on its link does.",
+      "description": "Enlarges the click area of a descendant link. A click anywhere in the area does what a click on its link does. When Unpoly follows the link, the area takes over the link's Unpoly attributes, like [up-target], [up-instant], or [up-preload]. A click on the area then follows the link itself. Events like up:link:follow are emitted on the link, and the link is the origin of the fragment update.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<div class=\"notification\" up-expand>\n  Record was saved!\n  <a href=\"/records\" up-follow>Close</a>\n</div>"
+    },
+    "up-expire-cache": {
+      "name": "up-expire-cache",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-expire-cache",
+      "summary": "Whether existing cache entries will be expired when this request is sent. By default a non-GET request will expire the entire cache. Set [up-expire-cache=\"false\"] to not expire any cache entries. You may also pass a URL pattern to only expire matching requests.",
+      "description": "Whether existing cache entries will be expired when this request is sent. By default a non-GET request will expire the entire cache. Set [up-expire-cache=\"false\"] to not expire any cache entries. You may also pass a URL pattern to only expire matching requests. Also see up.request({ expireCache }) and up.network.config.expireCache.",
+      "flag": false
+    },
+    "up-fail": {
+      "name": "up-fail",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-fail",
+      "summary": "Whether to render error responses differently. For error responses Unpoly will use attributes prefixed with up-fail, e.g. [up-fail-target]. By default any HTTP status code other than 2xx or 304 is considered an error code. Set [up-fail=false] to handle any response as successful, even with a 4xx or 5xx status code.",
+      "description": "Whether to render error responses differently. For error responses Unpoly will use attributes prefixed with up-fail, e.g. [up-fail-target]. By default any HTTP status code other than 2xx or 304 is considered an error code. Set [up-fail=false] to handle any response as successful, even with a 4xx or 5xx status code.",
+      "flag": false
+    },
+    "up-fail-focus": {
+      "name": "up-fail-focus",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-fail-focus",
+      "summary": "What to focus after the new fragment was rendered from an error response. See Rendering error responses differently.",
+      "description": "What to focus after the new fragment was rendered from an error response. See Rendering error responses differently.",
+      "flag": false,
+      "defaultValue": "auto"
+    },
+    "up-fail-history": {
+      "name": "up-fail-history",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-fail-history",
+      "summary": "Whether to update history when the server responds with an error code. See Rendering error responses differently.",
+      "description": "Whether to update history when the server responds with an error code. See Rendering error responses differently.",
+      "flag": false,
+      "defaultValue": "auto"
+    },
+    "up-fail-layer": {
+      "name": "up-fail-layer",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-fail-layer",
+      "summary": "The layer in which to render if the server responds with an error code. See Rendering error responses differently.",
+      "description": "The layer in which to render if the server responds with an error code. See Rendering error responses differently.",
+      "flag": false,
+      "defaultValue": "origin, current"
+    },
+    "up-fail-scroll": {
+      "name": "up-fail-scroll",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-fail-scroll",
+      "summary": "How to scroll after the new fragment was rendered from an error response. See Rendering error responses differently.",
+      "description": "How to scroll after the new fragment was rendered from an error response. See Rendering error responses differently.",
+      "flag": false,
+      "defaultValue": "auto"
+    },
+    "up-fail-target": {
+      "name": "up-fail-target",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-fail-target",
+      "summary": "The target selector to update when the server responds with an error code. See Rendering error responses differently for details. If omitted, an error response will not update the [up-target], but update the main fragment instead.",
+      "description": "The target selector to update when the server responds with an error code. See Rendering error responses differently for details. If omitted, an error response will not update the [up-target], but update the main fragment instead.",
+      "flag": false,
+      "defaultValue": ":main"
+    },
+    "up-fail-transition": {
+      "name": "up-fail-transition",
+      "namespace": "up.motion",
+      "url": "https://unpoly.com/api/up-transition#up-fail-transition",
+      "summary": "The transition to use when the server responds with an error code. See Handling error responses.",
+      "description": "The transition to use when the server responds with an error code. See Handling error responses.",
+      "flag": false
+    },
+    "up-fallback": {
+      "name": "up-fallback",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-fallback",
+      "summary": "Specifies behavior if the target selector is missing from the current page or the server response. If set to a CSS selector, Unpoly will attempt to replace that selector instead. If set to true, Unpoly will attempt to replace a main target instead. If set to false, Unpoly will immediately reject the render promise.",
+      "description": "Specifies behavior if the target selector is missing from the current page or the server response. If set to a CSS selector, Unpoly will attempt to replace that selector instead. If set to true, Unpoly will attempt to replace a main target instead. If set to false, Unpoly will immediately reject the render promise.",
+      "flag": false,
+      "defaultValue": "true"
+    },
+    "up-feedback": {
+      "name": "up-feedback",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-feedback",
+      "summary": "Whether to set feedback classes while loading content.",
+      "description": "Whether to set feedback classes while loading content.",
+      "flag": false,
+      "defaultValue": "true"
+    },
+    "up-fieldset": {
+      "name": "up-fieldset",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-fieldset",
+      "summary": "Marks this element as a from group, which (usually) contains a label, input and error message.",
+      "description": "Marks this element as a from group, which (usually) contains a label, input and error message. You are not required to use form groups to submit forms through Unpoly. However, structuring your form into groups will help Unpoly to make smaller changes to the DOM when working with complex form. For instance, when validating a field, Unpoly will re-render the closest form group around that field. By default Unpoly will also consider a or around a field to be a form group. You can configure this in up.form.config.groupSelectors.",
+      "flag": true,
+      "deprecated": {
+        "message": "Use [up-form-group] instead.",
+        "replacement": "up-form-group"
+      }
+    },
+    "up-fixed": {
+      "name": "up-fixed",
+      "namespace": "up.viewport",
+      "url": "https://unpoly.com/api/up-fixed-bottom",
+      "summary": "Marks this element as being fixed to the bottom edge of the screen using position: fixed.",
+      "description": "Marks this element as being fixed to the bottom edge of the screen using position: fixed. When following a link, the viewport is scrolled so the targeted element becomes visible. By using this attribute you can make Unpoly aware of fixed elements that are obstructing the viewport contents. Unpoly will then scroll the viewport far enough that the revealed element is fully visible. Instead of using this attribute, you can also configure a selector in up.viewport.config.fixedBottomSelectors.",
+      "flag": false,
+      "exampleLanguage": "html",
+      "example": "<div class=\"bottom-nav\" up-fixed=\"bottom\">\n  <!-- Navigation bar fixed to the bottom edge -->\n</div>",
+      "valueVariants": [
+        "bottom",
+        "top"
+      ]
+    },
+    "up-flashes": {
+      "name": "up-flashes",
+      "namespace": "up.radio",
+      "url": "https://unpoly.com/api/up-flashes",
+      "summary": "Use an [up-flashes] element to show confirmations, alerts or warnings.",
+      "description": "Use an [up-flashes] element to show confirmations, alerts or warnings. Three flash messages stacked on top of each other: a confirmation (\"User created successfully!\"), an error (\"Could not save your changes!\") and a warning (\"Your credit card is expiring in 3 days.\"). Each kind has its own color, so the user can tell them apart at a glance. Your application layout should have an empty [up-flashes] element to indicate where flash messages should be inserted: To render a flash message, include an [up-flashes] element in your response. The element's content should be the messages you want to render: See notification flashes for more details and examples.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "\n<div up-flashes></div>\n<main>\n  Main page content ...\n</main>"
+    },
+    "up-focus": {
+      "name": "up-focus",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-focus",
+      "summary": "What to focus after the new fragment was rendered. See Controlling focus for a list of allowed values.",
+      "description": "What to focus after the new fragment was rendered. See Controlling focus for a list of allowed values.",
+      "flag": false,
+      "defaultValue": "auto"
+    },
+    "up-focus-visible": {
+      "name": "up-focus-visible",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-focus-visible",
+      "summary": "Whether the focused element should have a visible focus ring. By default focus will be visible if up.viewport.config.autoFocusVisible() returns true for the focused element and current input device.",
+      "description": "Whether the focused element should have a visible focus ring. By default focus will be visible if up.viewport.config.autoFocusVisible() returns true for the focused element and current input device.",
+      "flag": false,
+      "defaultValue": "auto"
+    },
+    "up-follow": {
+      "name": "up-follow",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow",
+      "summary": "Follows this link with JavaScript and updates a fragment with the server response.",
+      "description": "Follows this link with JavaScript and updates a fragment with the server response. Following a link is considered navigation by default.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<a href=\"/posts/5\" up-follow up-target=\".content\">Read post</a>"
+    },
+    "up-form-group": {
+      "name": "up-form-group",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-form-group",
+      "summary": "Marks this element as a form group, which (usually) contains a label, input and error message.",
+      "description": "Marks this element as a form group, which (usually) contains a label, input and error message. You are not required to use form groups to submit forms through Unpoly. However, structuring your form into groups will help Unpoly make smaller changes to the DOM when working with complex forms. For instance, when validating a field, Unpoly will re-render the closest form group around that field. By default Unpoly will also consider a or around a field to be a form group. You can configure this in up.form.config.groupSelectors.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<form up-validate>\n  <div up-form-group>\n    <label for=\"email\">E-mail</label>\n    <input type=\"text\" name=\"email\" id=\"email\">\n  </div>\n  <div up-form-group>\n    <label for=\"password\">Password</label>\n    <input type=\"text\" name=\"password\" id=\"password\">\n    <div class=\"error\">Must be 8 characters or longer</div>\n  </div>\n</form>"
+    },
+    "up-fragment": {
+      "name": "up-fragment",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-fragment",
+      "summary": "A string of HTML comprising only the new fragment's outer HTML. With an [up-fragment] attribute you can omit the [up-target] attribute. The target will be derived from the root element in the given HTML. See Rendering a string that only contains the fragment.",
+      "description": "A string of HTML comprising only the new fragment's outer HTML. With an [up-fragment] attribute you can omit the [up-target] attribute. The target will be derived from the root element in the given HTML. See Rendering a string that only contains the fragment. Instead of passing an HTML string you can also pass a template selector, optionally with variables.",
+      "flag": false
+    },
+    "up-headers": {
+      "name": "up-headers",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-headers",
+      "summary": "A relaxed JSON object with additional request headers. Unpoly will by default send a number of custom request headers. For example, the X-Up-Target header includes the target selector. See up.protocol for details.",
+      "description": "A relaxed JSON object with additional request headers. Unpoly will by default send a number of custom request headers. For example, the X-Up-Target header includes the target selector. See up.protocol for details.",
+      "flag": false
+    },
+    "up-hide-for": {
+      "name": "up-hide-for",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-hide-for",
+      "summary": "Hides this element while an input field with [up-switch] has one of the given values.",
+      "description": "Hides this element while an input field with [up-switch] has one of the given values. The element will be shown for all other values.",
+      "flag": false
+    },
+    "up-history": {
+      "name": "up-history",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-history",
+      "summary": "Whether the browser URL, window title and meta tags will be updated. If set to true, the history will always be updated, using the title and URL from the server response, or from given [up-title] and [up-location] attributes.",
+      "description": "Whether the browser URL, window title and meta tags will be updated. If set to true, the history will always be updated, using the title and URL from the server response, or from given [up-title] and [up-location] attributes. If set to auto, history will be updated if the [up-target] matches a selector in up.fragment.config.autoHistoryTargets. By default this contains all main targets. If set to false, the history will remain unchanged. See Updating history.",
+      "flag": false,
+      "defaultValue": "auto"
+    },
+    "up-href": {
+      "name": "up-href",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-href",
+      "summary": "Makes any element behave like a hyperlink.",
+      "description": "Makes any element behave like a hyperlink.",
+      "flag": false,
+      "exampleLanguage": "html",
+      "example": "<span up-href=\"/details\">Read more</span>",
+      "deprecated": {
+        "message": "Following an element with only an [up-href] attribute is deprecated. Also set an [up-follow] attribute on the same element.",
+        "requires": "up-follow"
+      }
+    },
+    "up-hungry": {
+      "name": "up-hungry",
+      "namespace": "up.radio",
+      "url": "https://unpoly.com/api/up-hungry",
+      "summary": "Elements with an [up-hungry] attribute are updated whenever the server sends a matching element, even if the element is not targeted.",
+      "description": "Elements with an [up-hungry] attribute are updated whenever the server sends a matching element, even if the element is not targeted. Hungry elements are optional in the same way as :maybe targets. When an [up-hungry] element does not match in the server response, the element will not be updated, but no error is thrown.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<div class=\"unread-messages\" up-hungry>\n  You have no unread messages\n</div>"
+    },
+    "up-id": {
+      "name": "up-id",
+      "namespace": "up.fragment",
+      "url": "https://unpoly.com/api/up-id",
+      "summary": "Sets a unique identifier for this element.",
+      "description": "Sets a unique identifier for this element. This identifier is used in target derivation to create a CSS selector that matches this element precisely. If the element already has other attributes that make a good identifier, like a good [id] or [class] attribute, it is not necessary to also set [up-id].",
+      "flag": false,
+      "exampleLanguage": "html",
+      "example": "<section>\n  <h2>Latest news</h2>\n</section>"
+    },
+    "up-if-layer": {
+      "name": "up-if-layer",
+      "namespace": "up.radio",
+      "url": "https://unpoly.com/api/up-hungry#up-if-layer",
+      "summary": "Only piggy-back on updates on layers that match the given layer reference. Relative references like 'parent' or 'child' will be resolved in relation to the hungry element's layer. To match a hungry element when updating one of multiple layers, separate the references with a comma.",
+      "description": "Only piggy-back on updates on layers that match the given layer reference. Relative references like 'parent' or 'child' will be resolved in relation to the hungry element's layer. To match a hungry element when updating one of multiple layers, separate the references with a comma. For example, 'current, child' will match for updates on either the hungry element's layer or its direct child. To match a hungry element when updating any layer, set this attribute to 'any'.",
+      "flag": false,
+      "defaultValue": "current",
+      "experimental": true
+    },
+    "up-instant": {
+      "name": "up-instant",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-instant",
+      "summary": "Activates this link-like element on mousedown instead of click (\"Act on press\").",
+      "description": "Activates this link-like element on mousedown instead of click (\"Act on press\"). For links with [up-follow], this will save time that would otherwise be spent waiting for the user to release the mouse button. Since the request starts right away, the interaction will appear faster. For faux-interactive elements, setting [up-instant] will cause the up:click event to be emitted on mousedown instead of click. A press on a control within the element, or a press whose mousedown was prevented, still emits up:click on click. To apply the instant effect without changing your HTML, configure up.link.config.instantSelectors.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<a href=\"/users\" up-follow up-instant>User list</a>"
+    },
+    "up-intersect-margin": {
+      "name": "up-intersect-margin",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-defer#up-intersect-margin",
+      "summary": "With [up-defer=reveal], this enlarges the viewport by the given number of pixels before computing the intersection. A positive number will load the deferred content some pixels before it becomes visible. A negative number will require the user to scroll some pixels into the element before it is loaded.",
+      "description": "With [up-defer=reveal], this enlarges the viewport by the given number of pixels before computing the intersection. A positive number will load the deferred content some pixels before it becomes visible. A negative number will require the user to scroll some pixels into the element before it is loaded.",
+      "flag": false,
+      "defaultValue": "0",
+      "experimental": true
+    },
+    "up-interval": {
+      "name": "up-interval",
+      "namespace": "up.radio",
+      "url": "https://unpoly.com/api/up-poll#up-interval",
+      "summary": "The reload interval in milliseconds. Defaults to up.radio.config.pollInterval, which defaults to 30 seconds.",
+      "description": "The reload interval in milliseconds. Defaults to up.radio.config.pollInterval, which defaults to 30 seconds.",
+      "flag": false
+    },
+    "up-keep": {
+      "name": "up-keep",
+      "namespace": "up.fragment",
+      "url": "https://unpoly.com/api/up-keep",
+      "summary": "Elements with an [up-keep] attribute will be kept when rendering.",
+      "description": "Elements with an [up-keep] attribute will be kept when rendering.",
+      "flag": true,
+      "defaultValue": "true",
+      "exampleLanguage": "html",
+      "example": "<article>\n  <p>Content</p>\n  <audio id=\"player\" up-keep src=\"song.mp3\"></audio>\n</article>"
+    },
+    "up-keep-data": {
+      "name": "up-keep-data",
+      "namespace": "up.radio",
+      "url": "https://unpoly.com/api/up-poll#up-keep-data",
+      "summary": "Whether to preserve the polling fragment's data object through reloads.",
+      "description": "Whether to preserve the polling fragment's data object through reloads.",
+      "flag": false,
+      "experimental": true
+    },
+    "up-lang": {
+      "name": "up-lang",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-lang",
+      "summary": "An explicit language code to set as the html[lang] attribute. By default Unpoly will extract the language from the response and update the html[lang] attribute in the current page. To prevent the attribute from being changed, set [up-lang=false]. This attribute is only used when updating history.",
+      "description": "An explicit language code to set as the html[lang] attribute. By default Unpoly will extract the language from the response and update the html[lang] attribute in the current page. To prevent the attribute from being changed, set [up-lang=false]. This attribute is only used when updating history.",
+      "flag": false
+    },
+    "up-late-delay": {
+      "name": "up-late-delay",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-late-delay",
+      "summary": "The number of milliseconds after which this request can cause an up:network:late event. Defaults to up.network.config.lateDelay.",
+      "description": "The number of milliseconds after which this request can cause an up:network:late event. Defaults to up.network.config.lateDelay.",
+      "flag": false
+    },
+    "up-layer": {
+      "name": "up-layer",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new",
+      "summary": "Shows the response to a link click or form submission within a new overlay.",
+      "description": "Shows the response to a link click or form submission within a new overlay.",
+      "flag": false,
+      "defaultValue": "new",
+      "exampleLanguage": "html",
+      "example": "<a href=\"/menu\" up-layer=\"new\">Open menu</a>",
+      "valueVariants": [
+        "new"
+      ]
+    },
+    "up-location": {
+      "name": "up-location",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-location",
+      "summary": "An explicit URL to set before rendering. By default Unpoly will use the link's [href] or the final URL after the server redirected. To prevent the URL from being updated, set [up-location=false]. This attribute is only used when updating history.",
+      "description": "An explicit URL to set before rendering. By default Unpoly will use the link's [href] or the final URL after the server redirected. To prevent the URL from being updated, set [up-location=false]. This attribute is only used when updating history.",
+      "flag": false
+    },
+    "up-main": {
+      "name": "up-main",
+      "namespace": "up.fragment",
+      "url": "https://unpoly.com/api/up-main",
+      "summary": "Marks this element as the main fragment of your application layout.",
+      "description": "Marks this element as the main fragment of your application layout. Unpoly will update the main fragment when no more specific render target is given.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<body>\n  <div class=\"layout\">\n    <div class=\"layout--side\">\n      ...\n    </div>\n    <div class=\"layout--content\" up-main>\n     ...\n    </div>\n  </div>\n</body>"
+    },
+    "up-match": {
+      "name": "up-match",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-match",
+      "summary": "Controls which fragment to update when the [up-target] selector yields multiple results. When set to 'region', Unpoly will prefer to update fragments in the region of the origin element. If set to 'first', Unpoly will always update the first matching fragment.",
+      "description": "Controls which fragment to update when the [up-target] selector yields multiple results. When set to 'region', Unpoly will prefer to update fragments in the region of the origin element. If set to 'first', Unpoly will always update the first matching fragment. Defaults to up.fragment.config.match, which defaults to 'region'.",
+      "flag": false,
+      "defaultValue": "region"
+    },
+    "up-meta": {
+      "name": "up-meta",
+      "namespace": "up.history",
+      "url": "https://unpoly.com/api/up-meta",
+      "summary": "Configures whether this element is updated during history changes.",
+      "description": "Configures whether this element is updated during history changes.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<link rel=\"canonical\" href=\"https://example.com/dresses/green-dresses\">\n<meta name=\"description\" content=\"About the AcmeCorp team\">\n<meta property=\"og:image\" content=\"https://app.com/og.jpg\">\n<script src=\"/assets/app.js\"></script>\n<link rel=\"stylesheet\" href=\"/assets/app.css\">"
+    },
+    "up-meta-tags": {
+      "name": "up-meta-tags",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-meta-tags",
+      "summary": "Whether to update meta tags in the . By default Unpoly will extract meta tags from the response's . To prevent meta tags from being updated, set [up-meta-tags=false]. This attribute is only used when updating history.",
+      "description": "Whether to update meta tags in the . By default Unpoly will extract meta tags from the response's . To prevent meta tags from being updated, set [up-meta-tags=false]. This attribute is only used when updating history.",
+      "flag": false
+    },
+    "up-method": {
+      "name": "up-method",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-method",
+      "summary": "The HTTP method to use for the request. Common values are get, post, put, patch and delete. The value is case-insensitive. The HTTP method may also be passed as a [data-method] attribute.",
+      "description": "The HTTP method to use for the request. Common values are get, post, put, patch and delete. The value is case-insensitive. The HTTP method may also be passed as a [data-method] attribute. By default, methods other than get or post will be converted into a post request, and carry their original method as a configurable _method parameter.",
+      "flag": false,
+      "defaultValue": "get"
+    },
+    "up-modal": {
+      "name": "up-modal",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-modal",
+      "summary": "Clicking this link will load the destination and open the given selector in a modal overlay.",
+      "description": "Clicking this link will load the destination and open the given selector in a modal overlay.",
+      "flag": true,
+      "deprecated": {
+        "message": "Use [up-layer=\"new modal\"] instead.",
+        "replacement": "up-layer=\"new modal\""
+      }
+    },
+    "up-mode": {
+      "name": "up-mode",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-mode",
+      "summary": "The kind of overlay to open. Defaults to up.layer.config.mode, which defaults to 'modal'. See available layer modes.",
+      "description": "The kind of overlay to open. Defaults to up.layer.config.mode, which defaults to 'modal'. See available layer modes.",
+      "flag": false,
+      "defaultValue": "modal"
+    },
+    "up-nav": {
+      "name": "up-nav",
+      "namespace": "up.status",
+      "url": "https://unpoly.com/api/up-nav",
+      "summary": "Marks this element as a navigational container, such as a menu or navigation bar.",
+      "description": "Marks this element as a navigational container, such as a menu or navigation bar. When a link within an [up-nav] element points to its layer's location, it is assigned the .up-current class. When the browser navigates to another location, the class is removed automatically.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<div up-nav>\n  <a href=\"/foo\">Foo</a>\n  <a href=\"/bar\">Bar</a>\n</div>"
+    },
+    "up-navigate": {
+      "name": "up-navigate",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-navigate",
+      "summary": "Whether this fragment update is considered navigation. Setting this to false will disable most defaults documented below, causing Unpoly to render a fragment without side-effects like updating history or scrolling.",
+      "description": "Whether this fragment update is considered navigation. Setting this to false will disable most defaults documented below, causing Unpoly to render a fragment without side-effects like updating history or scrolling.",
+      "flag": false,
+      "defaultValue": "true"
+    },
+    "up-observe": {
+      "name": "up-observe",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-observe",
+      "summary": "Watches form fields and runs a callback when a value changes.",
+      "description": "Watches form fields and runs a callback when a value changes. Only fields with a [name] attribute can be watched.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<input name=\"query\" up-observe=\"console.log('New value', value)\">",
+      "deprecated": {
+        "message": "Use [up-watch] instead.",
+        "replacement": "up-watch"
+      }
+    },
+    "up-on-accept": {
+      "name": "up-on-accept",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-on-accept",
+      "summary": "A JavaScript snippet that is called when the overlay is about to be accepted. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link that originally opened the overlay | | layer | An up.Layer object for the closing overlay | | value | The overlay's acceptance value | | response",
+      "description": "A JavaScript snippet that is called when the overlay is about to be accepted. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link that originally opened the overlay | | layer | An up.Layer object for the closing overlay | | value | The overlay's acceptance value | | response | The server response that is causing the overlay to close | | event | An up:layer:accept event | To keep the overlay open, call event.preventDefault(). This has no effect when the overlay is closed because a background layer is being updated. To run code after the overlay closed, use [up-on-accepted] instead.",
+      "flag": false
+    },
+    "up-on-accepted": {
+      "name": "up-on-accepted",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-on-accepted",
+      "summary": "A JavaScript snippet that is called when the overlay was accepted. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link that originally opened the overlay | | layer | An up.Layer object for the accepted overlay | | value | The overlay's acceptance value | | response | The serv",
+      "description": "A JavaScript snippet that is called when the overlay was accepted. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link that originally opened the overlay | | layer | An up.Layer object for the accepted overlay | | value | The overlay's acceptance value | | response | The server response that caused the overlay to close | | event | An up:layer:accepted event | To only reload an element, use [up-on-accepted-reload] instead.",
+      "flag": false
+    },
+    "up-on-accepted-reload": {
+      "name": "up-on-accepted-reload",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-on-accepted-reload",
+      "summary": "A selector to reload after the overlay was accepted. The element is looked up in the layer that opened the overlay. An element near the link is preferred, and the selector may use :origin to refer to the link. Unlike [up-on-accepted], this attribute runs no JavaScript, so it needs no CSP nonce.",
+      "description": "A selector to reload after the overlay was accepted. The element is looked up in the layer that opened the overlay. An element near the link is preferred, and the selector may use :origin to refer to the link. Unlike [up-on-accepted], this attribute runs no JavaScript, so it needs no CSP nonce. When both attributes are set, the [up-on-accepted] callback runs first. See Subinteractions: Reloading on acceptance.",
+      "flag": false,
+      "experimental": true
+    },
+    "up-on-dismiss": {
+      "name": "up-on-dismiss",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-on-dismiss",
+      "summary": "A JavaScript snippet that is called when the overlay is about to be dismissed. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link that originally opened the overlay | | layer | An up.Layer object for the closing overlay | | value | The overlay's dismissal value | | response",
+      "description": "A JavaScript snippet that is called when the overlay is about to be dismissed. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link that originally opened the overlay | | layer | An up.Layer object for the closing overlay | | value | The overlay's dismissal value | | response | The server response that is causing the overlay to close | | event | An up:layer:dismiss event | To keep the overlay open, call event.preventDefault(). This has no effect when the overlay is closed because a background layer is being updated. To run code after the overlay closed, use [up-on-dismissed] instead.",
+      "flag": false
+    },
+    "up-on-dismissed": {
+      "name": "up-on-dismissed",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-on-dismissed",
+      "summary": "A JavaScript snippet that is called when the overlay was dismissed. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link that originally opened the overlay | | layer | An up.Layer object for the dismissed overlay | | value | The overlay's dismissal value | | response | The ser",
+      "description": "A JavaScript snippet that is called when the overlay was dismissed. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link that originally opened the overlay | | layer | An up.Layer object for the dismissed overlay | | value | The overlay's dismissal value | | response | The server response that caused the overlay to close | | event | An up:layer:dismissed event | To only reload an element, use [up-on-dismissed-reload] instead.",
+      "flag": false
+    },
+    "up-on-dismissed-reload": {
+      "name": "up-on-dismissed-reload",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-on-dismissed-reload",
+      "summary": "A selector to reload after the overlay was dismissed. The element is looked up in the layer that opened the overlay. An element near the link is preferred, and the selector may use :origin to refer to the link. Unlike [up-on-dismissed], this attribute runs no JavaScript, so it needs no CSP nonce.",
+      "description": "A selector to reload after the overlay was dismissed. The element is looked up in the layer that opened the overlay. An element near the link is preferred, and the selector may use :origin to refer to the link. Unlike [up-on-dismissed], this attribute runs no JavaScript, so it needs no CSP nonce. When both attributes are set, the [up-on-dismissed] callback runs first.",
+      "flag": false,
+      "experimental": true
+    },
+    "up-on-error": {
+      "name": "up-on-error",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-on-error",
+      "summary": "A JavaScript snippet that is run when any error is thrown during the rendering process. | Expression | Value | | --- | --- | | this | The link being followed | | error | An Error object | The callback is also called when the render pass fails due to network issues or aborts. Also see Handling errors.",
+      "description": "A JavaScript snippet that is run when any error is thrown during the rendering process. | Expression | Value | | --- | --- | | this | The link being followed | | error | An Error object | The callback is also called when the render pass fails due to network issues or aborts. Also see Handling errors.",
+      "flag": false
+    },
+    "up-on-fail-finished": {
+      "name": "up-on-fail-finished",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-on-fail-finished",
+      "summary": "To run a snippet after an error response has finished rendering, set an [up-on-fail-finished] attribute instead.",
+      "description": "To run a snippet after an error response has finished rendering, set an [up-on-fail-finished] attribute instead.",
+      "flag": false
+    },
+    "up-on-finished": {
+      "name": "up-on-finished",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-on-finished",
+      "summary": "A JavaScript snippet that is executed when no further DOM changes will be caused by this render pass. The following state is considered \"finished\": - Animations have concluded and transitioned elements have been removed from the DOM tree. - Async compilers have settled.",
+      "description": "A JavaScript snippet that is executed when no further DOM changes will be caused by this render pass. The following state is considered \"finished\": - Animations have concluded and transitioned elements have been removed from the DOM tree. - Async compilers have settled. - Cached content has been revalidated with the server. If the server has responded with fresher content, that content has also been rendered. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link being followed | | result | The up.RenderResult for the last render pass that updated a fragment | If revalidation re-rendered the fragment, result describes updates from the second render pass. If no revalidation was performed, or if revalidation yielded an empty response, it is the result from the initial render pass. To run a snippet after an error response has finished rendering, set an [up-on-fail-finished] attribute instead. Also see Awaiting post-processing.",
+      "flag": false
+    },
+    "up-on-hungry": {
+      "name": "up-on-hungry",
+      "namespace": "up.radio",
+      "url": "https://unpoly.com/api/up-hungry#up-on-hungry",
+      "summary": "Code to run before this element is included in a fragment update. Calling event.preventDefault() will prevent the hungry fragment from being updated. For instance, if you want to auto-update a hungry navigation bar only when changing history entries: The code may use the variables event (of type up:fragment:hungry), th",
+      "description": "Code to run before this element is included in a fragment update. Calling event.preventDefault() will prevent the hungry fragment from being updated. For instance, if you want to auto-update a hungry navigation bar only when changing history entries: The code may use the variables event (of type up:fragment:hungry), this (the hungry element), newFragment and renderOptions.",
+      "flag": false
+    },
+    "up-on-keep": {
+      "name": "up-on-keep",
+      "namespace": "up.fragment",
+      "url": "https://unpoly.com/api/up-keep#up-on-keep",
+      "summary": "Code to run before an existing element is kept during a page update. Calling event.preventDefault() will prevent the element from being kept. It will then be swapped with newFragment. The code may use the variables event (of type up:fragment:keep), this (the old fragment), newFragment and newData.",
+      "description": "Code to run before an existing element is kept during a page update. Calling event.preventDefault() will prevent the element from being kept. It will then be swapped with newFragment. The code may use the variables event (of type up:fragment:keep), this (the old fragment), newFragment and newData.",
+      "flag": false
+    },
+    "up-on-loaded": {
+      "name": "up-on-loaded",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-on-loaded",
+      "summary": "A JavaScript snippet that is executed when the server responds with new HTML, but before the HTML is rendered. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link being followed | | event | A preventable up:fragment:loaded event | The snippet will also run for error responses",
+      "description": "A JavaScript snippet that is executed when the server responds with new HTML, but before the HTML is rendered. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link being followed | | event | A preventable up:fragment:loaded event | The snippet will also run for error responses.",
+      "flag": false
+    },
+    "up-on-offline": {
+      "name": "up-on-offline",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-on-offline",
+      "summary": "A JavaScript snippet that is executed when the fragment could not be loaded due to a disconnect or timeout. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link being followed | | event | An up:fragment:offline event | To try again, call event.retry().",
+      "description": "A JavaScript snippet that is executed when the fragment could not be loaded due to a disconnect or timeout. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link being followed | | event | An up:fragment:offline event | To try again, call event.retry().",
+      "flag": false
+    },
+    "up-on-opened": {
+      "name": "up-on-opened",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-on-opened",
+      "summary": "A JavaScript snippet that is called when the overlay was inserted into the DOM. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link that opened the overlay | | layer | An up.Layer object for the new overlay | | event | An up:layer:opened event |",
+      "description": "A JavaScript snippet that is called when the overlay was inserted into the DOM. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link that opened the overlay | | layer | An up.Layer object for the new overlay | | event | An up:layer:opened event |",
+      "flag": false
+    },
+    "up-on-rendered": {
+      "name": "up-on-rendered",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-on-rendered",
+      "summary": "A JavaScript snippet that is executed when Unpoly has updated fragments. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link being followed | | result | The up.RenderResult for the respective render pass | The snippet will be called zero, one or two times: - When the server r",
+      "description": "A JavaScript snippet that is executed when Unpoly has updated fragments. The snippet runs in the following scope: | Expression | Value | | --- | --- | | this | The link being followed | | result | The up.RenderResult for the respective render pass | The snippet will be called zero, one or two times: - When the server rendered an empty response, no fragments are updated. [up-on-rendered] is not called. - When the server rendered a matching fragment, it will be updated on the page. [up-on-rendered] is called with the result. - When revalidation renders a second time, [up-on-rendered] is called again with the final result. Also see Running code after rendering.",
+      "flag": false
+    },
+    "up-params": {
+      "name": "up-params",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-params",
+      "summary": "A relaxed JSON object with additional parameters that should be sent as the request's query string or payload. When making a GET request to a URL with a query string, the given { params } will be added to the query parameters.",
+      "description": "A relaxed JSON object with additional parameters that should be sent as the request's query string or payload. When making a GET request to a URL with a query string, the given { params } will be added to the query parameters.",
+      "flag": false
+    },
+    "up-peel": {
+      "name": "up-peel",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-peel",
+      "summary": "Whether to close overlays obstructing the target layer, when updating a background layer from an overlay. By default, obstructing overlays will be dismissed. To accept them instead, set [up-peel=\"accept\"]. To not peel, set [up-peel=\"false\"].",
+      "description": "Whether to close overlays obstructing the target layer, when updating a background layer from an overlay. By default, obstructing overlays will be dismissed. To accept them instead, set [up-peel=\"accept\"]. To not peel, set [up-peel=\"false\"].",
+      "flag": false,
+      "defaultValue": "dismiss"
+    },
+    "up-placeholder": {
+      "name": "up-placeholder",
+      "namespace": "up.status",
+      "url": "https://unpoly.com/api/up-placeholder",
+      "summary": "Links or forms can define a placeholder that will be shown within the targeted fragment while loading content from the server.",
+      "description": "Links or forms can define a placeholder that will be shown within the targeted fragment while loading content from the server. All other children of the targeted fragment will be hidden while the request is in flight. When the request ends for any reason, the placeholder will be removed and the original fragment children will be shown again. When targeting multiple fragments, the placeholder will be shown in the first fragment.",
+      "flag": false,
+      "exampleLanguage": "html",
+      "example": "<a href=\"/path\" up-target=\"#target\" up-placeholder=\"<p>Loading…</p>\">Show story</a>\n\n<div id=\"target\">\n  Old content\n</div>",
+      "experimental": true
+    },
+    "up-poll": {
+      "name": "up-poll",
+      "namespace": "up.radio",
+      "url": "https://unpoly.com/api/up-poll",
+      "summary": "Elements with an [up-poll] attribute are reloaded from the server periodically.",
+      "description": "Elements with an [up-poll] attribute are reloaded from the server periodically.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<div id=\"score\" up-poll>\n  Score: 1400\n</div>"
+    },
+    "up-popup": {
+      "name": "up-popup",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-popup",
+      "summary": "Clicking this link will load the destination and open the given selector in a popup overlay.",
+      "description": "Clicking this link will load the destination and open the given selector in a popup overlay.",
+      "flag": true,
+      "deprecated": {
+        "message": "Use [up-layer=\"new popup\"] instead.",
+        "replacement": "up-layer=\"new popup\""
+      }
+    },
+    "up-position": {
+      "name": "up-position",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-position",
+      "summary": "For popups, the position of the popup relative to the link or button that opened the overlay. See popup position. For drawers, the screen edge on which to position the drawer (left or right). See drawer position.",
+      "description": "For popups, the position of the popup relative to the link or button that opened the overlay. See popup position. For drawers, the screen edge on which to position the drawer (left or right). See drawer position.",
+      "flag": false
+    },
+    "up-preload": {
+      "name": "up-preload",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-preload",
+      "summary": "Preloads this link before the user clicks it. When the link is clicked, the response will already be cached, making the interaction feel instant.",
+      "description": "Preloads this link before the user clicks it. When the link is clicked, the response will already be cached, making the interaction feel instant. Unpoly will only preload links with safe methods. The [up-preload] attribute has no effect on unsafe links. Links with an [up-preload] attribute are always followed by Unpoly and will not make a full page load.",
+      "flag": true,
+      "defaultValue": "hover",
+      "exampleLanguage": "html",
+      "example": "<a href=\"/path\" up-preload>Hover over me to preload my content</a>"
+    },
+    "up-preload-delay": {
+      "name": "up-preload-delay",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-preload#up-preload-delay",
+      "summary": "With [up-preload=\"hover\"], this requires the user to hover for the given number of milliseconds before the link is preloaded. Defaults to up.link.config.preloadDelay.",
+      "description": "With [up-preload=\"hover\"], this requires the user to hover for the given number of milliseconds before the link is preloaded. Defaults to up.link.config.preloadDelay.",
+      "flag": false
+    },
+    "up-preview": {
+      "name": "up-preview",
+      "namespace": "up.status",
+      "url": "https://unpoly.com/api/up-preview",
+      "summary": "Links or forms can name a preview function that is called while loading content from the server.",
+      "description": "Links or forms can name a preview function that is called while loading content from the server. When the user interacts with a link or form, its preview function is invoked immediately. The function will usually mutate the DOM to signal that the app is working or to provide clues for how the page will ultimately look. For example, if the user is deleting an item from a list, the preview function could hide that item visually. See Previews for details and examples.",
+      "flag": false,
+      "exampleLanguage": "html",
+      "example": "<a href=\"/edit\" up-follow up-preview=\"spinner\">Edit page</a>"
+    },
+    "up-revalidate": {
+      "name": "up-revalidate",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-revalidate",
+      "summary": "Whether to reload the targeted fragment after it was rendered from a cached response. With [up-revalidate='auto'], Unpoly will revalidate expired responses. This behavior can be configured with up.fragment.config.autoRevalidate(response).",
+      "description": "Whether to reload the targeted fragment after it was rendered from a cached response. With [up-revalidate='auto'], Unpoly will revalidate expired responses. This behavior can be configured with up.fragment.config.autoRevalidate(response). With [up-revalidate='true'], Unpoly will always revalidate cached content, regardless of its age. With [up-revalidate='false'], Unpoly will never revalidate cached content.",
+      "flag": false,
+      "defaultValue": "auto"
+    },
+    "up-revalidate-preview": {
+      "name": "up-revalidate-preview",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-revalidate-preview",
+      "summary": "The name of a preview that runs while revalidating cached content.",
+      "description": "The name of a preview that runs while revalidating cached content.",
+      "flag": false,
+      "experimental": true
+    },
+    "up-reveal-max": {
+      "name": "up-reveal-max",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-reveal-max",
+      "summary": "How many pixel lines of a tall element to reveal when scrolling to an element.",
+      "description": "How many pixel lines of a tall element to reveal when scrolling to an element.",
+      "flag": false
+    },
+    "up-reveal-padding": {
+      "name": "up-reveal-padding",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-reveal-padding",
+      "summary": "How much space to leave to the closest viewport edge when scrolling to an element.",
+      "description": "How much space to leave to the closest viewport edge when scrolling to an element.",
+      "flag": false
+    },
+    "up-reveal-snap": {
+      "name": "up-reveal-snap",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-reveal-snap",
+      "summary": "When to snap to the top when scrolling to an element near the top edge of the viewport's scroll buffer.",
+      "description": "When to snap to the top when scrolling to an element near the top edge of the viewport's scroll buffer.",
+      "flag": false
+    },
+    "up-reveal-top": {
+      "name": "up-reveal-top",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-reveal-top",
+      "summary": "When to move a revealed element to the top when scrolling to an element.",
+      "description": "When to move a revealed element to the top when scrolling to an element.",
+      "flag": false
+    },
+    "up-save-focus": {
+      "name": "up-save-focus",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-save-focus",
+      "summary": "Whether to save focus-related state before updating the fragment. Saved focus state can later be restored with [up-focus=restore].",
+      "description": "Whether to save focus-related state before updating the fragment. Saved focus state can later be restored with [up-focus=restore].",
+      "flag": false,
+      "defaultValue": "true"
+    },
+    "up-save-scroll": {
+      "name": "up-save-scroll",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-save-scroll",
+      "summary": "Whether to save scroll positions before updating the fragment. Saved scroll positions can later be restored with [up-scroll=restore].",
+      "description": "Whether to save scroll positions before updating the fragment. Saved scroll positions can later be restored with [up-scroll=restore].",
+      "flag": false,
+      "defaultValue": "true"
+    },
+    "up-scroll": {
+      "name": "up-scroll",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-scroll",
+      "summary": "How to scroll after the new fragment was rendered. See Scrolling for a list of allowed values.",
+      "description": "How to scroll after the new fragment was rendered. See Scrolling for a list of allowed values.",
+      "flag": false,
+      "defaultValue": "auto"
+    },
+    "up-scroll-behavior": {
+      "name": "up-scroll-behavior",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-scroll-behavior",
+      "summary": "Whether to animate the scroll motion.",
+      "description": "Whether to animate the scroll motion.",
+      "flag": false,
+      "defaultValue": "instant"
+    },
+    "up-scroll-map": {
+      "name": "up-scroll-map",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-scroll-map",
+      "summary": "A relaxed JSON object mapping fragment selectors to a scrolling option. When a scroll map is given, the [up-scroll] attribute is ignored. See Scrolling multiple viewports for examples.",
+      "description": "A relaxed JSON object mapping fragment selectors to a scrolling option. When a scroll map is given, the [up-scroll] attribute is ignored. See Scrolling multiple viewports for examples.",
+      "flag": false
+    },
+    "up-show-for": {
+      "name": "up-show-for",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-show-for",
+      "summary": "Only shows this element if an input field with [up-switch] has one of the given values.",
+      "description": "Only shows this element if an input field with [up-switch] has one of the given values. The element will be hidden for all other values.",
+      "flag": false
+    },
+    "up-size": {
+      "name": "up-size",
+      "namespace": "up.layer",
+      "url": "https://unpoly.com/api/up-layer-new#up-size",
+      "summary": "The size of the overlay. See overlay sizes for details.",
+      "description": "The size of the overlay. See overlay sizes for details.",
+      "flag": false,
+      "defaultValue": "medium"
+    },
+    "up-source": {
+      "name": "up-source",
+      "namespace": "up.fragment",
+      "url": "https://unpoly.com/api/up-source",
+      "summary": "When Unpoly inserts a fragment, the [up-source] attribute is automatically set to the URL from which the fragment's HTML was loaded.",
+      "description": "When Unpoly inserts a fragment, the [up-source] attribute is automatically set to the URL from which the fragment's HTML was loaded. When an element is reloaded or polled, Unpoly will request the URL from the closest [up-source] attribute. The [up-source] attribute is only set for GET requests.",
+      "flag": false,
+      "exampleLanguage": "html",
+      "example": "<div class=\"unread-count\" up-poll up-source=\"/unread-count\">\n  2 new messages\n</div>"
+    },
+    "up-submit": {
+      "name": "up-submit",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-submit",
+      "summary": "Submits this form via JavaScript and updates a fragment with the server response.",
+      "description": "Submits this form via JavaScript and updates a fragment with the server response. The server must render an element matching the target selector from the [up-target] attribute. A matching element in the current page is then swapped with the new element from the server response. The response may include other HTML (even an entire HTML document), but only the matching element will be updated.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<form method=\"post\" action=\"/users\" up-submit up-target=\"#success\">\n  ...\n</form>\n\n<div id=\"success\">\n  <!-- Content will appear here -->\n</div>"
+    },
+    "up-switch": {
+      "name": "up-switch",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-switch",
+      "summary": "Controls the state of another element when this field changes.",
+      "description": "Controls the state of another element when this field changes.",
+      "flag": false,
+      "exampleLanguage": "html",
+      "example": "<select name=\"level\" up-switch=\".level-dependent\">\n  <option value=\"beginner\">beginner</option>\n  <option value=\"intermediate\">intermediate</option>\n  <option value=\"expert\">expert</option>\n</select>"
+    },
+    "up-switch-region": {
+      "name": "up-switch-region",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-switch#up-switch-region",
+      "summary": "A selector for the region in which elements are switched. By default all matching elements within the form are switched. You can expand or narrow the search scope by configuring a different selector.",
+      "description": "A selector for the region in which elements are switched. By default all matching elements within the form are switched. You can expand or narrow the search scope by configuring a different selector.",
+      "flag": false,
+      "defaultValue": "form"
+    },
+    "up-target": {
+      "name": "up-target",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-target",
+      "summary": "The target selector to update after a successful response. If omitted, a main target will be rendered.",
+      "description": "The target selector to update after a successful response. If omitted, a main target will be rendered.",
+      "flag": false,
+      "defaultValue": ":main"
+    },
+    "up-time": {
+      "name": "up-time",
+      "namespace": "up.fragment",
+      "url": "https://unpoly.com/api/up-time",
+      "summary": "Sets the time when the fragment's underlying data was last changed.",
+      "description": "Sets the time when the fragment's underlying data was last changed. When the fragment is reloaded, its known modification time is sent as an If-Modified-Since request header. The server may check the header and decide to skip rendering.",
+      "flag": false
+    },
+    "up-timeout": {
+      "name": "up-timeout",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-timeout",
+      "summary": "The number of milliseconds after which this request fails with a timeout. Defaults to up.network.config.timeout.",
+      "description": "The number of milliseconds after which this request fails with a timeout. Defaults to up.network.config.timeout.",
+      "flag": false
+    },
+    "up-title": {
+      "name": "up-title",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-title",
+      "summary": "An explicit document title to set before rendering. By default the title is extracted from the response's tag. To prevent the title from being updated, set [up-title=false]. This attribute is only used when updating history.",
+      "description": "An explicit document title to set before rendering. By default the title is extracted from the response's tag. To prevent the title from being updated, set [up-title=false]. This attribute is only used when updating history.",
+      "flag": false
+    },
+    "up-transition": {
+      "name": "up-transition",
+      "namespace": "up.motion",
+      "url": "https://unpoly.com/api/up-transition",
+      "summary": "Swaps a fragment with an animated transition.",
+      "description": "Swaps a fragment with an animated transition. You can use a predefined transition or define your own. Note Transitions are not possible when replacing the element. To transition the entire page, wrap it in a container element.",
+      "flag": false,
+      "exampleLanguage": "html",
+      "example": "<a href=\"/page2\"\n  up-target=\"#story\"\n  up-transition=\"move-left\">\n  Next page\n</a>"
+    },
+    "up-use-data": {
+      "name": "up-use-data",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-use-data",
+      "summary": "A relaxed JSON object that overrides properties from the new fragment's data. When updating multiple fragments, { data } is only applied to the primary fragment. To apply data to multiple fragments, set [up-use-data-map].",
+      "description": "A relaxed JSON object that overrides properties from the new fragment's data. When updating multiple fragments, { data } is only applied to the primary fragment. To apply data to multiple fragments, set [up-use-data-map].",
+      "flag": false
+    },
+    "up-use-data-map": {
+      "name": "up-use-data-map",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-use-data-map",
+      "summary": "A relaxed JSON object mapping selectors to data objects. When a selector matches any element within an updated fragment, the matching element is compiled with the mapped data. See Mapping selectors to data.",
+      "description": "A relaxed JSON object mapping selectors to data objects. When a selector matches any element within an updated fragment, the matching element is compiled with the mapped data. See Mapping selectors to data.",
+      "flag": false,
+      "experimental": true
+    },
+    "up-use-hungry": {
+      "name": "up-use-hungry",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-use-hungry",
+      "summary": "Whether [up-hungry] elements outside the updated fragment will also be updated.",
+      "description": "Whether [up-hungry] elements outside the updated fragment will also be updated.",
+      "flag": false,
+      "defaultValue": "true",
+      "experimental": true
+    },
+    "up-use-keep": {
+      "name": "up-use-keep",
+      "namespace": "up.link",
+      "url": "https://unpoly.com/api/up-follow#up-use-keep",
+      "summary": "Whether [up-keep] elements will be kept in the updated fragments.",
+      "description": "Whether [up-keep] elements will be kept in the updated fragments.",
+      "flag": false,
+      "defaultValue": "true",
+      "experimental": true
+    },
+    "up-validate": {
+      "name": "up-validate",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-validate",
+      "summary": "Renders a new form state when a field changes, to show validation errors or update dependent elements.",
+      "description": "Renders a new form state when a field changes, to show validation errors or update dependent elements. When a form field with an [up-validate] attribute is changed, the form is submitted to the server which is expected to render a new form state from its current field values. The form group around the changed field is updated with the server response. This quickly signals whether a change is valid, without the need to scroll for error messages or to backtrack to fields completed earlier. Note [up-validate] is a tool to implement highly dynamic forms that must update as the user is completing fields. If you only need to validate forms after submission, you don't need [up-validate].",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<form method=\"post\" action=\"/users\">\n\n  <fieldset>\n    <label for=\"email\">E-mail</label>\n    <input type=\"text\" id=\"email\" name=\"email\">\n  </fieldset>\n\n  <fieldset>\n    <label for=\"password\">Password</label>\n    <input type=\"password\" id=\"password\" name=\"password\">\n  </fieldset>\n\n  <button type=\"submit\">Register</button>\n\n</form>"
+    },
+    "up-validate-batch": {
+      "name": "up-validate-batch",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-validate#up-validate-batch",
+      "summary": "Whether to consolidate multiple validations into a single request. Defaults to up.form.config.validateBatch, which defaults to true.",
+      "description": "Whether to consolidate multiple validations into a single request. Defaults to up.form.config.validateBatch, which defaults to true.",
+      "flag": false,
+      "defaultValue": "true"
+    },
+    "up-validate-headers": {
+      "name": "up-validate-headers",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-validate#up-validate-headers",
+      "summary": "A relaxed JSON object with additional request headers. By default, Unpoly will send an X-Up-Validate header so the server can distinguish the validation request from a regular form submission.",
+      "description": "A relaxed JSON object with additional request headers. By default, Unpoly will send an X-Up-Validate header so the server can distinguish the validation request from a regular form submission.",
+      "flag": false,
+      "experimental": true
+    },
+    "up-validate-method": {
+      "name": "up-validate-method",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-validate#up-validate-method",
+      "summary": "The method to use for submitting the validation request. By default, Unpoly will use the form's [method] attribute. See Validating against other URLs.",
+      "description": "The method to use for submitting the validation request. By default, Unpoly will use the form's [method] attribute. See Validating against other URLs.",
+      "flag": false
+    },
+    "up-validate-params": {
+      "name": "up-validate-params",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-validate#up-validate-params",
+      "summary": "Additional Form parameters that should be sent as the request's query string or payload. The given value will be added to params parsed from the form's input fields. If a param with the same name already existed in the form, it will be deleted and overridden with the given value.",
+      "description": "Additional Form parameters that should be sent as the request's query string or payload. The given value will be added to params parsed from the form's input fields. If a param with the same name already existed in the form, it will be deleted and overridden with the given value.",
+      "flag": false,
+      "experimental": true
+    },
+    "up-validate-url": {
+      "name": "up-validate-url",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-validate#up-validate-url",
+      "summary": "The URL to which to submit the validation request. By default, Unpoly will use the form's [action] attribute. See Validating against other URLs.",
+      "description": "The URL to which to submit the validation request. By default, Unpoly will use the form's [action] attribute. See Validating against other URLs.",
+      "flag": false
+    },
+    "up-viewport": {
+      "name": "up-viewport",
+      "namespace": "up.viewport",
+      "url": "https://unpoly.com/api/up-viewport",
+      "summary": "Marks this element as a scrolling container (\"viewport\").",
+      "description": "Marks this element as a scrolling container (\"viewport\"). Apply this attribute if your app uses a custom panel layout with fixed positioning instead of scrolling the document's scrolling element. Alternatively, you can also push a selector matching your custom viewport to the up.viewport.config.viewportSelectors array. When scrolling, Unpoly will always scroll the viewport closest to the updated element. By default this is the document's scrolling element. Elements with the [up-viewport] attribute must also have a derivable target selector.",
+      "flag": true,
+      "exampleLanguage": "html",
+      "example": "<div class=\"side\" up-viewport>\n  <a href=\"/emails/5001\" up-target=\".main\">Re: Your invoice</a>\n  <a href=\"/emails/2023\" up-target=\".main\">Quote for services</a>\n  <a href=\"/emails/9002\" up-target=\".main\">Fwd: Room reservation</a>\n</div>\n\n<div class=\"main\" up-viewport>\n  <h1>Re: Your Invoice</h1>\n  <p>\n    Lorem ipsum dolor sit amet, consetetur sadipscing elitr.\n    Stet clita kasd gubergren, no sea takimata sanctus est.\n  </p>\n</div>"
+    },
+    "up-watch": {
+      "name": "up-watch",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-watch",
+      "summary": "Watches form fields and runs a callback when a value changes.",
+      "description": "Watches form fields and runs a callback when a value changes. Only fields with a [name] attribute can be watched.",
+      "flag": false,
+      "exampleLanguage": "html",
+      "example": "<input name=\"query\" up-watch=\"console.log('New value', value)\">"
+    },
+    "up-watch-delay": {
+      "name": "up-watch-delay",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-watch#up-watch-delay",
+      "summary": "The number of milliseconds to wait after a change. This can be used to batch multiple events within a short time span. See debouncing callbacks.",
+      "description": "The number of milliseconds to wait after a change. This can be used to batch multiple events within a short time span. See debouncing callbacks.",
+      "flag": false,
+      "defaultValue": "0"
+    },
+    "up-watch-disable": {
+      "name": "up-watch-disable",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-autosubmit#up-watch-disable",
+      "summary": "Whether to disable fields while a request is loading. See disabling fields while working.",
+      "description": "Whether to disable fields while a request is loading. See disabling fields while working.",
+      "flag": false
+    },
+    "up-watch-event": {
+      "name": "up-watch-event",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-watch#up-watch-event",
+      "summary": "The type of event to watch. See which events to watch.",
+      "description": "The type of event to watch. See which events to watch.",
+      "flag": false,
+      "defaultValue": "input"
+    },
+    "up-watch-feedback": {
+      "name": "up-watch-feedback",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-autosubmit#up-watch-feedback",
+      "summary": "Whether to set feedback classes while a request is loading.",
+      "description": "Whether to set feedback classes while a request is loading.",
+      "flag": false,
+      "defaultValue": "true"
+    },
+    "up-watch-placeholder": {
+      "name": "up-watch-placeholder",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-autosubmit#up-watch-placeholder",
+      "summary": "A placeholder to show within the targeted fragment while a request is loading. See showing loading state while working.",
+      "description": "A placeholder to show within the targeted fragment while a request is loading. See showing loading state while working.",
+      "flag": false,
+      "experimental": true
+    },
+    "up-watch-preview": {
+      "name": "up-watch-preview",
+      "namespace": "up.form",
+      "url": "https://unpoly.com/api/up-autosubmit#up-watch-preview",
+      "summary": "One or more previews that temporarily change the page while a request is loading. See showing loading state while working.",
+      "description": "One or more previews that temporarily change the page while a request is loading. See showing loading state while working.",
+      "flag": false,
+      "experimental": true
+    }
+  },
+  "selectors": {
+    ":layer": {
+      "name": ":layer",
+      "url": "https://unpoly.com/api/layer",
+      "namespace": "up.fragment",
+      "summary": "Your target selectors may use this pseudo-selector to replace the layer's topmost swappable element.",
+      "description": "Your target selectors may use this pseudo-selector to replace the layer's topmost swappable element."
+    },
+    ":main": {
+      "name": ":main",
+      "url": "https://unpoly.com/api/main",
+      "namespace": "up.fragment",
+      "summary": "A pseudo-selector that matches the layer's main fragment.",
+      "description": "A pseudo-selector that matches the layer's main fragment. Use :main to only update the main fragment, while keeping static layout elements around it. To replace all visible elements of a layer, see :layer."
+    },
+    ":maybe": {
+      "name": ":maybe",
+      "url": "https://unpoly.com/api/maybe",
+      "namespace": "up.fragment",
+      "summary": "Marks a target selector as optional.",
+      "description": "Marks a target selector as optional. If a :maybe selector is not found in the current page or the server response, Unpoly will skip rendering the fragment instead of throwing an error. An optional selector will be omitted from an X-Up-Target header unless it matches in the current page."
+    },
+    ":none": {
+      "name": ":none",
+      "url": "https://unpoly.com/api/none",
+      "namespace": "up.fragment",
+      "summary": "To make a server request without changing a fragment, use the :none target.",
+      "description": "To make a server request without changing a fragment, use the :none target."
+    },
+    ":origin": {
+      "name": ":origin",
+      "url": "https://unpoly.com/api/origin",
+      "namespace": "up.fragment",
+      "summary": "Your target selectors may use this pseudo-selector to reference the origin element that triggered the change.",
+      "description": "Your target selectors may use this pseudo-selector to reference the origin element that triggered the change. The :origin placeholder will be replaced with a target derived from the origin element."
+    }
+  },
+  "valueVariants": {
+    "up-anchored": [
+      {
+        "value": "right",
+        "summary": "Marks this element as being anchored to the right edge of the screen, like a fixed navigation bar.",
+        "description": "Marks this element as being anchored to the right edge of the screen, like a fixed navigation bar. Since overlays hide the document scroll bar, elements anchored to the right appear to jump when an overlay opens or closes. Applying this attribute to anchored elements will make Unpoly aware of the issue and adjust the right property accordingly. You may customize this behavior by styling the .up-scrollbar-away class. Instead of applying this attribute to each affected element, you can also configure a selector in up.viewport.config.anchoredRightSelectors. Note Elements with [up-fixed=top] or [up-fixed=bottom] are also considered to be right-anchored.",
+        "url": "https://unpoly.com/api/up-anchored-right"
+      }
+    ],
+    "up-boot": [
+      {
+        "value": "manual",
+        "summary": "Prevent Unpoly from booting automatically.",
+        "description": "Prevent Unpoly from booting automatically. By default Unpoly automatically boots on DOMContentLoaded. To prevent this, add an [up-boot=\"manual\"] attribute to the element: You may then call up.boot() to manually boot Unpoly at a later time.",
+        "url": "https://unpoly.com/api/up-boot-manual"
+      }
+    ],
+    "up-fixed": [
+      {
+        "value": "bottom",
+        "summary": "Marks this element as being fixed to the bottom edge of the screen using position: fixed.",
+        "description": "Marks this element as being fixed to the bottom edge of the screen using position: fixed. When following a link, the viewport is scrolled so the targeted element becomes visible. By using this attribute you can make Unpoly aware of fixed elements that are obstructing the viewport contents. Unpoly will then scroll the viewport far enough that the revealed element is fully visible. Instead of using this attribute, you can also configure a selector in up.viewport.config.fixedBottomSelectors.",
+        "url": "https://unpoly.com/api/up-fixed-bottom"
+      },
+      {
+        "value": "top",
+        "summary": "Marks this element as being fixed to the top edge of the screen using position: fixed.",
+        "description": "Marks this element as being fixed to the top edge of the screen using position: fixed. When following a link, the viewport is scrolled so the targeted element becomes visible. By using this attribute you can make Unpoly aware of fixed elements that are obstructing the viewport contents. Unpoly will then scroll the viewport far enough that the revealed element is fully visible. Instead of using this attribute, you can also configure a selector in up.viewport.config.fixedTopSelectors.",
+        "url": "https://unpoly.com/api/up-fixed-top"
+      }
+    ],
+    "up-layer": [
+      {
+        "value": "new",
+        "summary": "Shows the response to a link click or form submission within a new overlay.",
+        "description": "Shows the response to a link click or form submission within a new overlay.",
+        "url": "https://unpoly.com/api/up-layer-new"
+      }
+    ]
+  }
+}
