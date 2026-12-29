@@ -2,7 +2,7 @@
   "name": "unpoly-intellisense",
   "displayName": "Unpoly IntelliSense",
   "description": "Completion, hover documentation and diagnostics for Unpoly.js up-* attributes in HTML and server-side templates like ERB, FreeMarker, Blade, Django/Jinja, Twig, Liquid and Handlebars.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "ulisses",
   "license": "MIT",
   "icon": "media/icon.png",

@@ -137,6 +137,24 @@ suite('Unpoly IntelliSense (Extension Host)', () => {
     assert.deepEqual(methodLabels, ['post', 'put', 'patch']);
   });
 
+  test('completes transition and animation values', async () => {
+    const transitionDocument = await openTemp('.html', '<a up-transition="move-"></a>');
+    const transitionOffset = transitionDocument.getText().indexOf('move-') + 'move-'.length;
+    const transitionLabels = (await getCompletions(transitionDocument, transitionOffset)).map((item) => item.label);
+    assert.deepEqual(transitionLabels, ['move-up', 'move-down', 'move-left', 'move-right']);
+
+    const compoundDocument = await openTemp('.html', '<a up-transition="move-to-bottom/"></a>');
+    const compoundOffset = compoundDocument.getText().indexOf('/') + 1;
+    const compoundLabels = (await getCompletions(compoundDocument, compoundOffset)).map((item) => item.label);
+    assert.ok(compoundLabels.includes('fade-in'), `expected fade-in in ${compoundLabels.join(', ')}`);
+    assert.ok(compoundLabels.includes('move-from-right'));
+
+    const animationDocument = await openTemp('.html', '<a up-animation="fade-"></a>');
+    const animationOffset = animationDocument.getText().indexOf('fade-') + 'fade-'.length;
+    const animationLabels = (await getCompletions(animationDocument, animationOffset)).map((item) => item.label);
+    assert.deepEqual(animationLabels, ['fade-in', 'fade-out']);
+  });
+
   test('completes selector pseudo-classes and document symbols', async () => {
     const document = await openTemp('.html', '<div id="content"><span class="card"></span><a up-target=":ma"></a></div>');
     const offset = document.getText().indexOf(':ma') + 3;

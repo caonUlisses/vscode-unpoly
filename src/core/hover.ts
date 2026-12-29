@@ -2,7 +2,7 @@ import { getCursorContext, type Analysis, type AttributeValueContext } from './a
 import { catalog, documentedOnDirectives, getDirective, getSelectorDoc, isUpAttributeName } from './catalog';
 import { directiveMarkdown, selectorMarkdown, valueHintMarkdown, valueVariantMarkdown } from './markdown';
 import type { CoreHover } from './types';
-import { LAYER_FIRST_LEVEL, LAYER_MODES, VALUE_SPECS, type ValueHint, type ValueSpec } from './values';
+import { ANIMATION_VALUES, LAYER_FIRST_LEVEL, LAYER_MODES, VALUE_SPECS, type ValueHint, type ValueSpec } from './values';
 import { valueWordAt } from './valueWord';
 
 function wildcardOnHover(): string {
@@ -48,6 +48,43 @@ function findHint(spec: ValueSpec, word: string): ValueHint | undefined {
   return hints.find((hint) => hint.label.toLowerCase() === lower);
 }
 
+function hoverMotionValue(
+  attrName: string,
+  spec: ValueSpec,
+  wordInfo: ReturnType<typeof valueWordAt>,
+  offset: number,
+): CoreHover | undefined {
+  const word = wordInfo.prefix;
+  if (spec.kind === 'transition' && word.includes('/')) {
+    const offsetInWord = Math.min(Math.max(offset - wordInfo.range.start, 0), word.length);
+    const parts = word.split('/');
+    let position = 0;
+    let segmentStart = 0;
+    let segment = parts[parts.length - 1];
+    for (let i = 0; i < parts.length; i++) {
+      const start = position;
+      const end = start + parts[i].length;
+      if (offsetInWord <= end || i === parts.length - 1) {
+        segmentStart = start;
+        segment = parts[i];
+        break;
+      }
+      position = end + 1;
+    }
+    const hint = ANIMATION_VALUES.find((candidate) => candidate.label.toLowerCase() === segment.toLowerCase());
+    if (!hint?.description) return undefined;
+    return {
+      markdown: valueHintMarkdown(attrName, word, hint.description),
+      range: { start: wordInfo.range.start + segmentStart, end: wordInfo.range.start + segmentStart + segment.length },
+    };
+  }
+  const hint = findHint(spec, word);
+  if (hint?.description) {
+    return { markdown: valueHintMarkdown(attrName, hint.label, hint.description), range: wordInfo.range };
+  }
+  return undefined;
+}
+
 function hoverAttributeValue(analysis: Analysis, context: AttributeValueContext, offset: number): CoreHover | undefined {
   const attrName = context.attr.lowerName;
   if (!isUpAttributeName(attrName)) return undefined;
@@ -57,6 +94,10 @@ function hoverAttributeValue(analysis: Analysis, context: AttributeValueContext,
   const wordInfo = valueWordAt(analysis, context, wordMode(spec), offset);
   const word = wordInfo.prefix;
   if (!word) return undefined;
+
+  if (spec.kind === 'transition' || spec.kind === 'animation') {
+    return hoverMotionValue(attrName, spec, wordInfo, offset);
+  }
 
   if (spec.selector && word.startsWith(':')) {
     const selector = getSelectorDoc(word);

@@ -7,7 +7,7 @@ import {
 import { catalog, isUpAttributeName } from './catalog';
 import { directiveMarkdown, selectorMarkdown, valueHintMarkdown } from './markdown';
 import type { CompletionOptions, CoreCompletion, OffsetRange } from './types';
-import { LAYER_FIRST_LEVEL, LAYER_MODES, VALUE_SPECS, type ValueHint } from './values';
+import { ANIMATION_VALUES, LAYER_FIRST_LEVEL, LAYER_MODES, VALUE_SPECS, type ValueHint, type ValueSpec } from './values';
 import { currentValueWord } from './valueWord';
 
 const POPULAR_DIRECTIVES = [
@@ -132,13 +132,13 @@ function hintCompletion(
   hint: ValueHint,
   quote: '"' | "'" | null,
   range: OffsetRange,
-  options: { kind: CoreCompletion['kind']; sortText?: string; detail?: string },
+  options: { kind: CoreCompletion['kind']; sortText?: string; detail?: string; fullValue?: string },
 ): CoreCompletion {
   return {
     label: hint.label,
     kind: options.kind,
     detail: options.detail ?? hint.description,
-    documentation: optionDocumentation(attrName, hint),
+    documentation: optionDocumentation(attrName, hint, options.fullValue),
     insertText: valueInsertText(hint.label, quote),
     isSnippet: false,
     replace: range,
@@ -147,9 +147,9 @@ function hintCompletion(
   };
 }
 
-function optionDocumentation(attrName: string, hint: ValueHint): string | undefined {
+function optionDocumentation(attrName: string, hint: ValueHint, fullValue = hint.label): string | undefined {
   if (!hint.description) return undefined;
-  return valueHintMarkdown(attrName, hint.label, hint.description);
+  return valueHintMarkdown(attrName, fullValue, hint.description);
 }
 
 function completeLayerValue(
@@ -268,6 +268,50 @@ function completeSelectorValue(
   return items.length > 0 ? items : undefined;
 }
 
+function completeMotionValue(
+  analysis: Analysis,
+  context: AttributeValueContext,
+  offset: number,
+  spec: ValueSpec,
+): CoreCompletion[] | undefined {
+  const attrName = context.attr.lowerName;
+  const word = currentValueWord(analysis, context, 'enum', offset);
+  const prefix = word.prefix;
+  const prefixLower = prefix.toLowerCase();
+
+  if (spec.kind === 'transition') {
+    const slash = prefix.lastIndexOf('/');
+    if (slash !== -1) {
+      const base = prefix.slice(0, slash);
+      if (base === '' || base.includes('/')) return undefined;
+      const suffixPrefix = prefix.slice(slash + 1).toLowerCase();
+      const suffixRange: OffsetRange = { start: word.range.start + slash + 1, end: word.range.end };
+      const items = ANIMATION_VALUES
+        .map((hint, index) => ({ hint, index }))
+        .filter(({ hint }) => hint.label.toLowerCase().startsWith(suffixPrefix))
+        .map(({ hint, index }) =>
+          hintCompletion(attrName, hint, context.quote, suffixRange, {
+            kind: 'value',
+            sortText: `0${String(index).padStart(2, '0')}`,
+            fullValue: `${base}/${hint.label}`,
+          }),
+        );
+      return items.length > 0 ? items : undefined;
+    }
+  }
+
+  const items = spec.values
+    .map((hint, index) => ({ hint, index }))
+    .filter(({ hint }) => hint.label.toLowerCase().startsWith(prefixLower))
+    .map(({ hint, index }) =>
+      hintCompletion(attrName, hint, context.quote, word.range, {
+        kind: 'value',
+        sortText: `0${String(index).padStart(2, '0')}`,
+      }),
+    );
+  return items.length > 0 ? items : undefined;
+}
+
 function completeValue(
   analysis: Analysis,
   context: AttributeValueContext,
@@ -280,6 +324,9 @@ function completeValue(
   if (!spec) return undefined;
 
   if (spec.kind === 'layer') return completeLayerValue(analysis, context, offset);
+  if (spec.kind === 'transition' || spec.kind === 'animation') {
+    return completeMotionValue(analysis, context, offset, spec);
+  }
   if (spec.selector) return completeSelectorValue(analysis, context, offset, options);
 
   const word = currentValueWord(analysis, context, 'enum', offset);

@@ -6,7 +6,7 @@ export function activate(context: vscode.ExtensionContext): void {
   const selector: vscode.DocumentSelector = [{ scheme: 'file' }, { scheme: 'untitled' }];
 
   context.subscriptions.push(
-    vscode.languages.registerCompletionItemProvider(selector, completionProvider, '-', '=', '"', "'", ' '),
+    vscode.languages.registerCompletionItemProvider(selector, completionProvider, '-', '=', '"', "'", ' ', '/'),
     vscode.languages.registerHoverProvider(selector, hoverProvider),
     vscode.languages.registerCodeActionsProvider(selector, codeActionProvider, {
       providedCodeActionKinds: [vscode.CodeActionKind.QuickFix],

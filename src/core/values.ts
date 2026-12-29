@@ -4,7 +4,7 @@ export interface ValueHint {
 }
 
 export interface ValueSpec {
-  kind: 'enum' | 'layer';
+  kind: 'enum' | 'layer' | 'transition' | 'animation';
   values: ValueHint[];
   /** Whether the value is a CSS selector where Unpoly selectors and document symbols apply. */
   selector?: boolean;
@@ -51,6 +51,31 @@ export const LAYER_MODES: ValueHint[] = [
   { label: 'cover', description: 'An overlay covering the entire screen.' },
 ];
 
+export const TRANSITION_VALUES: ValueHint[] = [
+  { label: 'cross-fade', description: 'Fades out the old element while simultaneously fading in the new element.' },
+  { label: 'move-up', description: 'Moves the old element up and out at the top while the new element moves up from below.' },
+  { label: 'move-down', description: 'Moves the old element down and out at the bottom while the new element moves down from above.' },
+  { label: 'move-left', description: 'Moves the old element left and out at the left edge while the new element moves left from the right.' },
+  { label: 'move-right', description: 'Moves the old element right and out at the right edge while the new element moves right from the left.' },
+  { label: 'none', description: 'Swaps the elements instantly, with no visible effect.' },
+  { label: 'false', description: 'Swaps the elements instantly, with no visible effect.' },
+];
+
+export const ANIMATION_VALUES: ValueHint[] = [
+  { label: 'fade-in', description: 'Fades the element in from 0% to 100% opacity.' },
+  { label: 'fade-out', description: 'Fades the element out from its current opacity to 0%.' },
+  { label: 'move-to-top', description: 'Moves the element upward until it exits at the top edge.' },
+  { label: 'move-from-top', description: 'Moves the element downward from beyond the top edge into position.' },
+  { label: 'move-to-bottom', description: 'Moves the element downward until it exits at the bottom edge.' },
+  { label: 'move-from-bottom', description: 'Moves the element upward from beyond the bottom edge into position.' },
+  { label: 'move-to-left', description: 'Moves the element leftward until it exits at the left edge.' },
+  { label: 'move-from-left', description: 'Moves the element rightward from beyond the left edge into position.' },
+  { label: 'move-to-right', description: 'Moves the element rightward until it exits at the right edge.' },
+  { label: 'move-from-right', description: 'Moves the element leftward from beyond the right edge into position.' },
+  { label: 'none', description: 'Shows or removes the element instantly, with no visible effect.' },
+  { label: 'false', description: 'Shows or removes the element instantly, with no visible effect.' },
+];
+
 const SIZE_VALUES: ValueHint[] = [
   { label: 'small', description: 'A small overlay.' },
   { label: 'medium', description: 'The default overlay size.' },
@@ -91,6 +116,10 @@ export const VALUE_SPECS: Record<string, ValueSpec> = {
     ],
   },
   'up-size': { kind: 'enum', values: SIZE_VALUES },
+  'up-transition': { kind: 'transition', values: TRANSITION_VALUES },
+  'up-fail-transition': { kind: 'transition', values: TRANSITION_VALUES },
+  'up-animation': { kind: 'animation', values: ANIMATION_VALUES },
+  'up-close-animation': { kind: 'animation', values: ANIMATION_VALUES },
   'up-history': {
     kind: 'enum',
     values: [

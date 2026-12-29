@@ -66,6 +66,25 @@ describe('hover', () => {
     expect(fixed!.markdown).toContain('top edge of the screen');
   });
 
+  it('shows documentation for transition and animation values', () => {
+    const transition = hoverAt('<a up-transition="move-l|eft">');
+    expect(transition).toBeDefined();
+    expect(transition!.markdown).toContain('`up-transition=move-left`');
+    expect(transition!.markdown).toContain('Moves the old element left');
+
+    const compound = hoverAt('<a up-transition="move-to-bottom/fa|de-in">');
+    expect(compound).toBeDefined();
+    expect(compound!.markdown).toContain('`up-transition=move-to-bottom/fade-in`');
+    expect(compound!.markdown).toContain('Fades the element in');
+    const start = '<a up-transition="move-to-bottom/'.length;
+    expect(compound!.range).toEqual({ start, end: start + 'fade-in'.length });
+
+    const animation = hoverAt('<a up-animation="fade-o|ut">');
+    expect(animation).toBeDefined();
+    expect(animation!.markdown).toContain('`up-animation=fade-out`');
+    expect(animation!.markdown).toContain('Fades the element out');
+  });
+
   it('shows documentation for Unpoly pseudo-selectors inside selector attributes', () => {
     const hover = hoverAt('<a up-target=":ma|ybe">');
     expect(hover).toBeDefined();

@@ -137,6 +137,75 @@ describe('value completion', () => {
     expect(complete('<a up-layer="new modal |">').items).toBeUndefined();
   });
 
+  it('suggests transition values and compound animations', () => {
+    const transitions = complete('<a up-transition="|">');
+    expect(transitions.labels).toEqual(['cross-fade', 'move-up', 'move-down', 'move-left', 'move-right', 'none', 'false']);
+    expect(transitions.items![0].kind).toBe('value');
+    expect(transitions.items![0].documentation).toContain('Fades out the old element');
+
+    expect(complete('<a up-transition="move-l|">').labels).toEqual(['move-left']);
+    expect(complete('<a up-transition="move-|">').labels).toEqual(['move-up', 'move-down', 'move-left', 'move-right']);
+
+    const compound = complete('<a up-transition="move-to-bottom/|">');
+    expect(compound.labels).toEqual([
+      'fade-in',
+      'fade-out',
+      'move-to-top',
+      'move-from-top',
+      'move-to-bottom',
+      'move-from-bottom',
+      'move-to-left',
+      'move-from-left',
+      'move-to-right',
+      'move-from-right',
+      'none',
+      'false',
+    ]);
+    const fade = compound.items!.find((item) => item.label === 'fade-in')!;
+    const slashIndex = compound.analysis.text.indexOf('/');
+    expect(fade.replace).toEqual({ start: slashIndex + 1, end: slashIndex + 1 });
+    expect(fade.insertText).toBe('fade-in');
+    expect(fade.documentation).toContain('up-transition=move-to-bottom/fade-in');
+    expect(fade.documentation).toContain('Fades the element in');
+
+    const partialCompound = complete('<a up-transition="move-to-bottom/fa|">');
+    expect(partialCompound.labels).toEqual(['fade-in', 'fade-out', 'false']);
+    const partialFade = partialCompound.items!.find((item) => item.label === 'fade-in')!;
+    const partialSlash = partialCompound.analysis.text.indexOf('/');
+    expect(partialFade.replace).toEqual({ start: partialSlash + 1, end: partialSlash + 3 });
+
+    expect(complete('<a up-transition="move-to-bottom/fade-in/|">').items).toBeUndefined();
+    expect(complete('<a up-transition="/|">').items).toBeUndefined();
+    expect(complete('<a up-transition=move-l|').labels).toEqual(['move-left']);
+  });
+
+  it('suggests transition values for up-fail-transition and animation values', () => {
+    expect(complete('<a up-fail-transition="cross-|">').labels).toEqual(['cross-fade']);
+
+    const animations = complete('<a up-animation="|">');
+    expect(animations.labels).toEqual([
+      'fade-in',
+      'fade-out',
+      'move-to-top',
+      'move-from-top',
+      'move-to-bottom',
+      'move-from-bottom',
+      'move-to-left',
+      'move-from-left',
+      'move-to-right',
+      'move-from-right',
+      'none',
+      'false',
+    ]);
+    expect(complete('<a up-close-animation="fade-|">').labels).toEqual(['fade-in', 'fade-out']);
+    expect(complete('<a up-animation="move-to-|">').labels).toEqual([
+      'move-to-top',
+      'move-to-bottom',
+      'move-to-left',
+      'move-to-right',
+    ]);
+  });
+
   it('quotes multi-word values when the attribute value is unquoted', () => {
     const pending = complete('<a up-layer=|');
     expect(pending.labels).toContain('new modal');

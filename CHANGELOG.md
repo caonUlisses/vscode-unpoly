@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Value completion for `up-transition`, `up-fail-transition`, `up-animation` and `up-close-animation`.
+- Compound transitions: after typing `/` inside `up-transition`, animations are suggested to complete values like `move-to-bottom/fade-in`.
+- Hover documentation for transition and animation values.
+
 ## 0.1.0
 
 Initial release.
